@@ -99,7 +99,8 @@ function scrollToSection(instant){
     var head=document.querySelector('#sections .sec-head');
     var bar=document.querySelector('.toolbar');
     if(!head)return;
-    var y=head.getBoundingClientRect().top+window.pageYOffset-(bar?bar.offsetHeight:0)-6;
+    var ref=document.querySelector('.toolbar-sub')||head;
+    var y=ref.getBoundingClientRect().top+window.pageYOffset-(bar?bar.offsetHeight:0)-6;
     window.scrollTo({top:y,behavior:instant?'auto':'smooth'});
   });
 }
