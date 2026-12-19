@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gessica-catalogo-loja.vercel.app/sitemap.xml
