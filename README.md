@@ -4,6 +4,8 @@ Catálogo da lojinha virtual **@gessica_cosmeticoseacessorios**, com cosméticos
 
 **Site em produção:** https://gessica-catalogo-loja.vercel.app
 
+**Repositório:** https://github.com/gessucamqbarros1/gessica-catalogo-loja
+
 ## Como funciona
 
 - Site estático, sem etapa de build: `index.html`, `assets/catalogo.css` e `assets/catalogo.js`.
