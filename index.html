@@ -1087,7 +1087,7 @@
     <div class="search-row">
       <label class="search">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar bolsa, perfume, batom, brinco, piranha…" aria-label="Buscar produtos">
+        <input id="q" type="search" placeholder="Buscar bolsa, perfume, batom…" aria-label="Buscar produtos">
       </label>
       <button class="bag-btn" id="open-bag" aria-label="Abrir minha sacola">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
@@ -1097,17 +1097,19 @@
     </div>
     <nav class="chips" id="chips" aria-label="Categorias"></nav>
     <nav class="chips sub-row" id="subchips" aria-label="Subcategorias"></nav>
-    <div class="controls">
-      <button class="chip toggle" id="only-avail" aria-pressed="false">Só disponíveis</button>
-      <label class="sort"><span>Ordenar</span>
-        <select id="sort" aria-label="Ordenar produtos">
-          <option value="padrao">Relevância</option>
-          <option value="menor">Menor preço</option>
-          <option value="maior">Maior preço</option>
-        </select>
-      </label>
-      <button class="chip promo-chip js-promo" type="button">Promoção Body Splash · R$ 89,90</button>
-    </div>
+  </div>
+</div>
+<div class="toolbar-sub">
+  <div class="controls">
+    <button class="chip toggle" id="only-avail" aria-pressed="false">Só disponíveis</button>
+    <label class="sort"><span>Ordenar</span>
+      <select id="sort" aria-label="Ordenar produtos">
+        <option value="padrao">Relevância</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+      </select>
+    </label>
+    <button class="chip promo-chip js-promo" type="button">Promoção Body Splash · R$ 89,90</button>
   </div>
 </div>
 
