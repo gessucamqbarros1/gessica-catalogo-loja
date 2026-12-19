@@ -2,7 +2,7 @@
 
 Catálogo da lojinha virtual **@gessica_cosmeticoseacessorios**, com cosméticos, acessórios, maquiagens e bolsas, pronta entrega em Fortaleza.
 
-**Site em produção:** https://gessica-catalogo-loja.vercel.app
+**Site em produção:** https://gessicacatalogoloja.vercel.app
 
 **Repositório:** https://github.com/gessucamqbarros1/gessica-catalogo-loja
 
