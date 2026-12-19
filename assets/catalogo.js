@@ -83,7 +83,7 @@ function renderChips(){
   document.getElementById('subchips').innerHTML=sh;
   ['chips','subchips'].forEach(function(id){
     var row=document.getElementById(id),on=row.querySelector('.chip.on');
-    if(on)row.scrollLeft=Math.max(0,on.offsetLeft-16);
+    if(on)row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-16);
   });
 }
 function updateControls(){
@@ -184,7 +184,7 @@ function cardHTML(p){
   return '<article class="card'+(!disponivel(p)?' out':'')+'">'
     +'<div class="ph">'
     +'<img src="assets/t/'+p.imagem+'.webp" srcset="assets/t/'+p.imagem+'.webp 460w" sizes="(max-width:560px) 46vw, 250px" alt="Foto de '+esc(p.nome)+'" width="460" height="575" loading="lazy" decoding="async">'
-    +'<span class="tag">'+esc(p.subcategoria)+'</span>'
+    +'<span class="tag" title="'+esc(p.subcategoria)+'">'+esc(p.subcategoria)+'</span>'
     +(!disponivel(p)?'<span class="stock-tag">'+esc(rotuloStatus(p))+'</span>':'')
     +'</div>'
     +'<div class="body"><h3>'+esc(p.nome)+'</h3>'
@@ -323,13 +323,23 @@ document.getElementById('bag-items').addEventListener('click',function(e){
   if(inc||dec||rem){updateBag();render();renderDestaques()}
 });
 var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
-function openBag(){drawer.classList.add('open');scrim.classList.add('open');document.body.style.overflow='hidden'}
-function closeBag(){drawer.classList.remove('open');scrim.classList.remove('open');document.body.style.overflow=''}
+var lastFocus=null;
+function openBag(){lastFocus=document.activeElement;drawer.classList.add('open');scrim.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close-bag').focus()}
+function closeBag(){var wasOpen=drawer.classList.contains('open');drawer.classList.remove('open');scrim.classList.remove('open');document.body.style.overflow='';if(wasOpen&&lastFocus&&lastFocus.focus){lastFocus.focus();lastFocus=null}}
 document.getElementById('open-bag').addEventListener('click',openBag);
 document.getElementById('bar-bag').addEventListener('click',openBag);
 document.getElementById('close-bag').addEventListener('click',closeBag);
 scrim.addEventListener('click',closeBag);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBag()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeBag();
+  if(e.key==='Tab'&&drawer.classList.contains('open')){
+    var f=[].slice.call(drawer.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){return x.offsetParent!==null});
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||!drawer.contains(document.activeElement))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&(document.activeElement===last||!drawer.contains(document.activeElement))){e.preventDefault();first.focus()}
+  }
+});
 
 function onGridClick(e){
   var add=e.target.closest('[data-add]');
